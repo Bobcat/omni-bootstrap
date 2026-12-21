@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "package_mode": "check",
+  "services": {
+    "omni-chat": {
+      "port": 8016,
+      "model": "my-local-model",
+      "features": {
+        "voice": false,
+        "web_search": false,
+        "sandbox_tools": false,
+        "temporary_chat": false
+      }
+    }
+  },
+  "endpoints": {
+    "llm-pool": "http://127.0.0.1:8011"
+  }
+}

@@ -26,13 +26,25 @@ SSH tunnels outside the first release.
 4. Read the report. Resolve missing prerequisites and rerun the same selection.
    Start services separately when the machine is ready.
 
-These commands are proposed. No installer exists yet.
+### Try the read-only planner
+
+Run from the repository as an ordinary user. Omit `--machine` for terminal
+prompts. The [example](../examples/omni-chat.json) uses a placeholder model ID.
+Use your own file outside Git to plan for a specific machine.
 
 ```sh
-./setup.py plan    --machine ~/omni-machine.json
-./setup.py install --machine ~/omni-machine.json
-./setup.py verify  --machine ~/omni-machine.json
+./setup.py plan --machine examples/omni-chat.json --show-files
 ```
+
+`--show-files` prints the proposed environment file, unit and any port
+override for a new checkout. The planner accepts unprivileged ports and
+literal loopback or private IP addresses with an explicit LLM Pool port.
+It checks local files and socket ownership without connecting to the pool.
+Exit 3 means the current user's OmniChat service holds the selected port.
+An unidentified listener gives exit 2. See [all results](#how-to-read-the-result).
+
+Only `plan` is implemented. The remaining commands below describe the design.
+No accounts, packages, checkouts, reports or units are created by the planner.
 
 | Command | Contract |
 | --- | --- |
